@@ -1,0 +1,10 @@
+{
+  "name": "Remix Diva Apparel",
+  "description": "Women\u0027s clothing, fine jewelry (bangles, earrings, chains, necklaces), and handcrafted bags \u0026 sling bags with personalized recommendations, voice search, secure checkout, and inclusive accessibility.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

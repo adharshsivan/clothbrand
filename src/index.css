@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #FAF5ED;
+  --color-sand: #F3E8D8;
+  --color-sand-deep: #E8D8C3;
+  --color-amber-warm: #E8BE7D;
+  --color-amber-soft: #F2D4A0;
+  --color-espresso: #4A2C12;
+  --color-espresso-dark: #3B210B;
+  --color-taupe: #6E533B;
+  --color-taupe-muted: #8C6F56;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-espresso-dark);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-espresso-dark);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Inclusive visible focus rings across all interactive elements */
+  *:focus-visible {
+    outline: 3px solid #7C4A1D;
+    outline-offset: 2px;
+  }
+}
+
+/* Accessibility modes controlled via root classes */
+html.a11y-large-text {
+  font-size: 18px;
+}
+
+html.a11y-high-contrast body {
+  background-color: #FFFFFF;
+  color: #1A0E05;
+}
+
+html.a11y-high-contrast .bg-cream,
+html.a11y-high-contrast .bg-sand {
+  background-color: #FFFFFF !important;
+  border-color: #2B1707 !important;
+}
+
+html.a11y-high-contrast .text-taupe,
+html.a11y-high-contrast .text-taupe-muted {
+  color: #2B1707 !important;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
